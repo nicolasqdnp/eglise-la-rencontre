@@ -101,14 +101,8 @@ export function SetlistView({ planId, planTitle, songs, announcements, sermons, 
     if (canEditKey) updatePlanSongKey(planSongId, key, planId)
   }
 
-  // Le layout parent a pb-28 sur mobile → le document dépasse de 112px → page scrollable →
-  // l'entête de l'aside (bouton batteur) monte hors viewport. On verrouille le scroll ici.
-  useEffect(() => {
-    const prev = document.documentElement.style.overflow
-    window.scrollTo(0, 0)
-    document.documentElement.style.overflow = 'hidden'
-    return () => { document.documentElement.style.overflow = prev }
-  }, [])
+  // Réinitialise le scroll au montage (sécurité sur iOS Safari).
+  useEffect(() => { window.scrollTo(0, 0) }, [])
 
   // Wake lock — empêche la mise en veille de l'écran (iOS 16.4+, Android Chrome).
   const [wakeLockEnabled, setWakeLockEnabled] = useState(true)
@@ -189,7 +183,7 @@ export function SetlistView({ planId, planTitle, songs, announcements, sermons, 
   }
 
   return (
-    <div className="flex h-screen bg-teal-50 overflow-hidden">
+    <div className="fixed inset-0 lg:left-60 flex bg-teal-50 overflow-hidden z-10 pb-28 lg:pb-0">
       {projecting && (
         <ProjectionView
           planId={planId}
