@@ -183,7 +183,7 @@ export function SetlistView({ planId, planTitle, songs, announcements, sermons, 
   }
 
   return (
-    <div className="flex h-dvh bg-teal-50 overflow-hidden">
+    <div className="flex h-dvh bg-teal-50 overflow-hidden" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
       {projecting && (
         <ProjectionView
           planId={planId}
