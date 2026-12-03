@@ -17,7 +17,7 @@ export default async function BenevoleLayout({ children }: { children: React.Rea
     .single()
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-dvh">
       <BenevoleNav
         permission={profile?.permission ?? 'viewer'}
         firstName={profile?.first_name ?? ''}

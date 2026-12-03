@@ -183,7 +183,7 @@ export function SetlistView({ planId, planTitle, songs, announcements, sermons, 
   }
 
   return (
-    <div className="flex h-screen bg-teal-50 overflow-hidden">
+    <div className="flex h-dvh bg-teal-50 overflow-hidden">
       {projecting && (
         <ProjectionView
           planId={planId}
@@ -233,7 +233,11 @@ export function SetlistView({ planId, planTitle, songs, announcements, sermons, 
 
             {/* Mode batteur */}
             <button
-              onClick={() => setDrummerMode(v => !v)}
+              onClick={() => {
+                const next = !drummerMode
+                setDrummerMode(next)
+                if (next) setMobileView('chart')
+              }}
               title="Mode batteur : masque les accords, affiche le BPM"
               className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border font-sans text-sm transition-colors ${
                 drummerMode
